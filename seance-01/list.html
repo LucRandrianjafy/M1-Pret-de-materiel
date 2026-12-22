@@ -1,85 +1,62 @@
-
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liste des matériels</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Équipements | Prêt de matériel</title>
 </head>
-
 <body>
+  <header>
+    <h1>Prêt de matériel</h1>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="liste.html">Équipements</a>
+      <a href="formulaire.html">Nouveau prêt</a>
+    </nav>
+  </header>
 
-    <header>
-        <h1>Liste des matériels</h1>
-    </header>
+  <main>
+    <h2>Équipements</h2>
+    <table>
+      <thead>
+        <tr>
+          <th scope="col">Référence</th>
+          <th scope="col">Désignation</th>
+          <th scope="col">État</th>
+          <th scope="col">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+            <td>VP-001</td>
+            <td>Vidéoprojecteur</td>
+            <td>Disponible</td>
+            <td><a href="detail.html?id=VP-001">Voir</a></td>
+        </tr>
+        <tr>
+            <td>PC-001</td>
+            <td>Ordinateur portable</td>
+            <td>Prêté</td>
+            <td><a href="detail.html?id=PC-001">Voir</a></td>
+        </tr>
+        <tr>
+            <td>IM-001</td>
+            <td>Imprimante</td>
+            <td>En panne</td>
+            <td><a href="detail.html?id=IM-001">Voir</a></td>
+        </tr>
+        <tr>
+            <td>CL-001</td>
+            <td>Clavier USB</td>
+            <td>Disponible</td>
+            <td><a href="detail.html?id=CL-001">Voir</a></td>
+        </tr>
+        </tbody>
+    </table>
+  </main>
 
-    <main>
-
-        <section>
-            <table border="1" cellpadding="10">
-
-                <thead>
-                    <tr>
-                        <th scope="col">ID</th>
-                        <th scope="col">Nom</th>
-                        <th scope="col">Description</th>
-                        <th scope="col">Quantité</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr>
-                        <td>1</td>
-                        <td>Ordinateur portable</td>
-                        <td>Ordinateur portable pour les travaux pratiques.</td>
-                        <td>10</td>
-                    </tr>
-
-                    <tr>
-                        <td>2</td>
-                        <td>Souris</td>
-                        <td>Souris USB pour ordinateur.</td>
-                        <td>20</td>
-                    </tr>
-
-                    <tr>
-                        <td>3</td>
-                        <td>Clavier</td>
-                        <td>Clavier USB AZERTY.</td>
-                        <td>15</td>
-                    </tr>
-
-                    <tr>
-                        <td>4</td>
-                        <td>Projecteur</td>
-                        <td>Vidéoprojecteur pour les présentations.</td>
-                        <td>3</td>
-                    </tr>
-
-                    <tr>
-                        <td>5</td>
-                        <td>Câble HDMI</td>
-                        <td>Câble de connexion pour écran et projecteur.</td>
-                        <td>12</td>
-                    </tr>
-
-                    <tr>
-                        <td>6</td>
-                        <td>Clé USB</td>
-                        <td>Clé USB de stockage de 32 Go.</td>
-                        <td>25</td>
-                    </tr>
-                </tbody>
-
-            </table>
-        </section>
-
-    </main>
-
-    <footer>
-        <p>Laboratoire informatique - Gestion des prêts de matériels</p>
-    </footer>
-
+  <footer>
+    <p>© 2026 ITUniversity</p>
+  </footer>
 </body>
 </html>

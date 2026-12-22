@@ -1,140 +1,148 @@
 # Journal de la séance 1 : HTML, CSS et Bootstrap
 
-## Informations générales
-
-| Rubrique | Informations |
-|---|---|
-| Numéro ETU | ETU002587 |
-| Nom et prénom | RANDRIANJAFY Luc Andriamandimby |
-| Date | 	21/12/26 |
-| Durée réelle | |
-| Dépôt public | [M1-Pret-de-materiel](https://github.com/LucRandrianjafy/M1-Pret-de-materiel) |
-| Chemin de ce journal | journal/seance-01/journal-seance-01.md |
-| Dernier commit | |
+|  |  |
+| :---- | :---- |
+| **Numéro ETU** | ETU002587 |
+| **Nom et prénom** | RANDRIANJAFY Luc Andriamandimby |
+| **Date** | 21/12/26 |
+| **Durée réelle** |  |
+| **Dépôt public** | [M1-Pret-de-materiel](https://github.com/LucRandrianjafy/M1-Pret-de-materiel) |
+| **Chemin de ce journal** | `seance-01\journal\seance-01.md` |
+| **Dernier commit** |  |
 
 ---
 
-## 1. Avant de commencer
+## 1\. Avant de commencer (3 min)
 
 Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (je pourrais l'enseigner).
 
 | Compétence | 1 | 2 | 3 | 4 |
-|---|:---:|:---:|:---:|:---:|
+| :---- | :---- | :---- | :---- | :---- |
 | Structure d'une page HTML | ☐ | ☐ | ☒ | ☐ |
-| HTML sémantique | ☐ | ☒ | ☐ | ☐ |
 | Formulaire HTML | ☐ | ☐ | ☒ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☒ | ☐ |
-| Grille Bootstrap | ☐ | ☒ | ☐ | ☐ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☒ | ☐ | ☐ |
+| Grille Bootstrap | ☐ | ☐ | ☒ | ☐ |
 | Tests responsive | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
-## 2. Journal des étapes
+## 2\. Journal des étapes
+
+Une ligne par étape, remplie pendant le travail.
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
-|---|---|---|---|---|
-| | 1 | | | |
-| | 2 | | | |
-| | 3 | | | |
-| | 4 | | | |
-| | 5 | | | |
-| | 6 | | | |
+| :---- | :---- | :---- | :---- | :---- |
+| 18h | 1 | Remplacer les ___ dans liste.html avec les 3 autres équipements | validator.w3.org ne marche pas | Utilisation d'une alternative cssportal.com |
+| 18h30 | 2 | Completer le formulaire et test de la validation native |  |  |
+|  | 3 |  |  |  |
+|  | 4 |  |  |  |
+|  | 5 |  |  |  |
+|  | 6 |  |  |  |
+
+### Questions posées par le TP
+
+**Partie 1 : à quoi sert `meta viewport` ? Pourquoi séparer `thead` et `tbody` ?**
+
+**Réponse :**
+
+- La balise `meta viewport` permet d'adapter l'affichage de la page à la largeur de l'écran utilisé (ordinateur, tablette ou téléphone).
+- On sépare `thead` et `tbody` pour distinguer les en-têtes du tableau des données qu'il contient. Cela permet de mieux organiser et structurer le tableau.
+
+**Partie 2 : quelle différence entre `id` et `name` ? Laquelle servira à PHP ?**
+
+**Réponse :**
+- `id` est plutôt utilisé en HTML, CSS et JavaScript pour identifier un élément de manière unique dans une page
+- `name` est surtout utilisé dans les formulaires pour identifier les données envoyées au serveur et pouvoir les récupérer, par exemple avec PHP 
+
+**Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
+
+> Réponse :
 
 ---
 
-## 3. Journal IA
+## 3\. Journal IA
+
+Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
 
 ### Échange n° 1
 
-**Partie / niveau :** HTML sémantique
-
-**Essai seul avant le prompt (durée, résultat) :**
-
-**Prompt envoyé :**
-
-« difference html simple et html sementique »
-
-**Réponse retenue (résumé) :**
-
-**Réponse rejetée ou modifiée, avec la raison :**
-
-**Vérification effectuée (documentation, test dans le navigateur, validateur) :**
-
-**Apprentissage (une phrase, avec vos mots) :**
-
----
+- **Partie / niveau** :  
+- **Essai seul avant le prompt** (durée, résultat) :  
+- **Prompt envoyé** :  
+- **Réponse retenue** (résumé) :  
+- **Réponse rejetée ou modifiée**, avec la raison :  
+- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :  
+- **Apprentissage** (une phrase, avec vos mots) :
 
 ### Échange n° 2
 
-**Partie / niveau :** Données de la liste des matériels du laboratoire
+- **Partie / niveau** :  
+- **Essai seul avant le prompt** :  
+- **Prompt envoyé** :  
+- **Réponse retenue** :  
+- **Réponse rejetée ou modifiée** :  
+- **Vérification effectuée** :  
+- **Apprentissage** :
 
-**Essai seul avant le prompt :**
-
-**Prompt envoyé :**
-
-« data pour ma liste »
-
-**Réponse retenue (résumé) :**
-
-**Réponse rejetée ou modifiée, avec la raison :**
-
-**Vérification effectuée :**
-
-**Apprentissage (une phrase, avec vos mots) :**
+*(Dupliquez le bloc autant de fois que nécessaire.)*
 
 ---
 
-## 4. Erreurs et corrections
+## 4\. Erreurs et corrections
 
 | Symptôme ou message | Cause trouvée | Correction | Comment l'éviter |
-|---|---|---|---|
-| | | | |
-| | | | |
-| | | | |
+| :---- | :---- | :---- | :---- |
+|  |  |  |  |
 
 ---
 
-## 5. Défi de niveau 3 (si réalisé)
+## 5\. Défi de niveau 3 (si réalisé)
 
-**Défi choisi :**
+- **Défi choisi** (A, B, C ou D) :  
+- **Démarche suivie** :  
+- **Résultat** (captures dans `journal/seance-01/captures/`) :  
+- **Limites constatées** :
 
-**Démarche suivie :**
+Pour le défi C (Tailwind), complétez la comparaison :
 
-**Résultat :**
-
-**Limites constatées :**
-
----
-
-## 6. Auto-évaluation finale (sans IA, de mémoire)
-
-1. Quelle est la différence entre HTML simple et HTML sémantique ?
-2. Quel est le rôle des balises `<header>`, `<main>`, `<section>` et `<footer>` ?
-3. Pourquoi utiliser les balises `<thead>` et `<tbody>` dans un tableau HTML ?
-4. Quelle est la différence entre `id` et `class` ?
-5. Quel est le rôle de Bootstrap ?
-6. Pourquoi tester une page sur différentes tailles d'écran ?
+| Critère | Bootstrap | Tailwind |
+| :---- | :---- | :---- |
+| Nombre de classes sur la page liste |  |  |
+| Lisibilité du HTML |  |  |
+| Rapidité pour obtenir un premier résultat |  |  |
+| Liberté de personnalisation |  |  |
 
 ---
 
-## 7. Bilan
+## 6\. Auto-évaluation finale (sans IA, de mémoire)
 
-**Une notion maintenant claire :**
+**1\. Quatre balises sémantiques de structure et leur rôle**
 
-**Une notion encore floue :**
+**2\. Pourquoi associer `label` et champ avec `for` et `id` ?**
 
-**Une ligne de code que je ne saurais pas expliquer (fichier, ligne) :**
+**3\. Effet de `col-md-6` à 500 px, puis à 900 px**
 
-**Part du travail assistée par l'IA (estimation en %) :**
+**4\. Différence entre `container` et `container-fluid`**
 
-**Question à poser en début de séance suivante :**
+**5\. Priorité entre `style.css` et Bootstrap pour une même propriété**
+
+**6\. Intérêt et coût d'un framework CSS**
+
+---
+
+## 7\. Bilan
+
+- **Une notion maintenant claire** :  
+- **Une notion encore floue** :  
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
+- **Part du travail assistée par l'IA** (estimation en %) :  
+- **Question à poser en début de séance 2** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
-|---|:---:|:---:|:---:|:---:|
+| :---- | :---- | :---- | :---- | :---- |
 | Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| HTML sémantique | ☐ | ☐ | ☐ | ☐ |
 | Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
 | CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
 | Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
@@ -142,12 +150,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 ---
 
-## 8. Liste de contrôle avant rendu
+## 8\. Liste de contrôle avant rendu
 
-- [ ] Pages validées sans erreur.
-- [ ] Numéro ETU renseigné en tête du journal.
-- [ ] Journal placé dans `journal/seance-01/` du dépôt public.
-- [ ] Captures d'écran ajoutées si nécessaire.
-- [ ] Sources placées dans `seance-01/`.
-- [ ] Commits poussés sur GitHub.
-- [ ] Tag `seance-01` créé et poussé.
+- [ ] Pages validées sans erreur  
+- [ ] Numéro ETU renseigné en tête de journal  
+- [ ] Journal placé dans `journal/seance-01/` du dépôt public  
+- [ ] Captures à 360, 768 et 1280 px dans `journal/seance-01/captures/`  
+- [ ] Sources placées dans `seance-01/`, commits poussés  
+- [ ] Tag `seance-01` créé et poussé
