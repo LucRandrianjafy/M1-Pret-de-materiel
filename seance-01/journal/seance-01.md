@@ -34,7 +34,7 @@ Une ligne par étape, remplie pendant le travail.
 | :---- | :---- | :---- | :---- | :---- |
 | 18h | 1 | Remplacer les ___ dans liste.html avec les 3 autres équipements | validator.w3.org ne marche pas | Utilisation d'une alternative cssportal.com |
 | 18h30 | 2 | Completer le formulaire et test de la validation native |  |  |
-|  | 3 |  |  |  |
+| 19h30 | 3 | Habiller avec bootstrap |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -66,25 +66,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** (durée, résultat) :  
-- **Prompt envoyé** :  
-- **Réponse retenue** (résumé) :  
-- **Réponse rejetée ou modifiée**, avec la raison :  
-- **Vérification effectuée** (documentation, test dans le navigateur, validateur) :  
-- **Apprentissage** (une phrase, avec vos mots) :
+- Partie / niveau : Partie 1 · Niveau 1
+- Essai seul avant le prompt (durée, résultat) : 15 min. Je voulais comprendre la différence entre HTML simple et HTML sémantique.
+- Prompt envoyé : Donne-moi la différence entre HTML simple et HTML sémantique.
+- Réponse retenue (résumé) : C'est comme le HTML classique, mais avec des balises plus descriptives.
+- Réponse rejetée ou modifiée, avec la raison :
+- Vérification effectuée (documentation, test dans le navigateur, validateur) :
+- Apprentissage (une phrase, avec vos mots) : Le HTML sémantique permet de mieux structurer une page à l'aide de balises plus claires et plus précises, au lieu d'utiliser uniquement des balises générales.
 
 ### Échange n° 2
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt** :  
-- **Prompt envoyé** :  
-- **Réponse retenue** :  
+- **Partie / niveau** : Partie 2 · Niveau 1
+- **Essai seul avant le prompt** : 5 min. Test de la différence entre `name` et `id`
+- **Prompt envoyé** : C'est quoi la différence entre `name` et `id` dans un HTML
+- **Réponse retenue** : `id` est plutôt utilisé en HTML, CSS et JavaScript pour identifier un élément de manière unique dans une page. `name` est surtout utilisé dans les formulaires pour identifier les données envoyées au serveur et pouvoir les récupérer, par exemple avec PHP.
 - **Réponse rejetée ou modifiée** :  
-- **Vérification effectuée** :  
-- **Apprentissage** :
-
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+- **Vérification effectuée** : Test si `id` marche dans un formulaire ou pas
+- **Apprentissage** : Il faut savoir utiliser ces attributs lors d'un formulaire
 
 ---
 
