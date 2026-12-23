@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU002587 |
 | **Nom et prénom** | RANDRIANJAFY Luc Andriamandimby |
 | **Date** | 21/12/26 |
-| **Durée réelle** |  |
+| **Durée réelle** | 2h30 |
 | **Dépôt public** | [M1-Pret-de-materiel](https://github.com/LucRandrianjafy/M1-Pret-de-materiel) |
 | **Chemin de ce journal** | `seance-01\journal\seance-01.md` |
 | **Dernier commit** |  |
@@ -35,9 +35,9 @@ Une ligne par étape, remplie pendant le travail.
 | 18h | 1 | Remplacer les ___ dans liste.html avec les 3 autres équipements | validator.w3.org ne marche pas | Utilisation d'une alternative cssportal.com |
 | 18h30 | 2 | Completer le formulaire et test de la validation native |  |  |
 | 19h30 | 3 | Habiller avec bootstrap |  |  |
-|  | 4 |  |  |  |
-|  | 5 |  |  |  |
-|  | 6 |  |  |  |
+| 20h | 4 | Tester le responsive |  |  |
+| 20h15 | 5 | Page détails |  |  |
+| 20h30 | 6 | Mode sombre | Difficulté lors de la développement de la fonction en JS | Recherche d'un extrait de code  |
 
 ### Questions posées par le TP
 
@@ -56,7 +56,9 @@ Une ligne par étape, remplie pendant le travail.
 
 **Partie 4 : à quelle largeur la navigation se replie-t-elle ? Quelle classe commande ce seuil ?**
 
-> Réponse :
+**Réponse :**
+- La navigation se replie sous 992px
+- C'est `navbar-expand-lg` sur la balise `<nav>`
 
 ---
 
@@ -84,6 +86,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée** : Test si `id` marche dans un formulaire ou pas
 - **Apprentissage** : Il faut savoir utiliser ces attributs lors d'un formulaire
 
+### Échange n° 3
+
+- **Partie / niveau** : Partie 6 · Niveau 3
+- **Essai seul avant le prompt** : 15 min. Essaie pour rendre mode sombre
+- **Prompt envoyé** : Donner moi un code JS qui permet de rendre en mode sombre une page en html sémantique et bootstrap
+- **Réponse retenue** : Extrait code en JS qui explique la logique 
+- **Réponse rejetée ou modifiée** :  
+- **Vérification effectuée** : Intégrqtion du code dans mes pages et test
+- **Apprentissage** : Seulement quelques ligne en JS permet de gérer la fonctionnalité mode sombre
+
 ---
 
 ## 4\. Erreurs et corrections
@@ -96,10 +108,10 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ## 5\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
+- **Défi choisi** (A, B, C ou D) :  A
+- **Démarche suivie** :  J'ai cherché la logique pour le faire facilement via JS et après j'ai intégrer dans mes pages
 - **Résultat** (captures dans `journal/seance-01/captures/`) :  
-- **Limites constatées** :
+- **Limites constatées** : Il y a certaine texte à modifier manuellement pour que ça soit vraiment visible 
 
 Pour le défi C (Tailwind), complétez la comparaison :
 
@@ -114,15 +126,25 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 ## 6\. Auto-évaluation finale (sans IA, de mémoire)
 
-**1\. Quatre balises sémantiques de structure et leur rôle**
+**1. Quatre balises sémantiques de structure et leur rôle :**
+- `header` : en-tête de page ou de section
+- `main` : contenu principal et unique de la page
+- `footer` : pied de page
+- `nav` : zone de navigation pour distinguer chaque section
 
-**2\. Pourquoi associer `label` et champ avec `for` et `id` ?**
+**2. Pourquoi associer `label` et champ avec `for` et `id` ?**
+- Pour que le champ soit directement en focus si on clique sur le `label`
 
-**3\. Effet de `col-md-6` à 500 px, puis à 900 px**
+**3. Effet de `col-md-6` à 500 px, puis à 900 px :**
+- À 500 px, `col-md-6` ne s'applique pas
+- À 900 px, `col-md-6` s'applique
 
-**4\. Différence entre `container` et `container-fluid`**
+**4. Différence entre `container` et `container-fluid` :**
+- `container` : largeur max fixe
+- `container-fluid` : largeur 100 % à toutes les tailles d'écran
 
-**5\. Priorité entre `style.css` et Bootstrap pour une même propriété**
+**5. Priorité entre `style.css` et Bootstrap pour une même propriété :**
+- C'est celui qui est déclaré en dernier qui gagne
 
 **6\. Intérêt et coût d'un framework CSS**
 
@@ -130,21 +152,21 @@ Pour le défi C (Tailwind), complétez la comparaison :
 
 ## 7\. Bilan
 
-- **Une notion maintenant claire** :  
+- **Une notion maintenant claire** :  Grilles bootstrap
 - **Une notion encore floue** :  
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
+- **Part du travail assistée par l'IA** (estimation en %) :  50% de la fonction pour le mode sombre 
 - **Question à poser en début de séance 2** :
 
 ### Niveau perçu après la séance
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Structure d'une page HTML | ☐ | ☐ | ☐ | ☐ |
-| Formulaire HTML | ☐ | ☐ | ☐ | ☐ |
-| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☐ | ☐ |
-| Grille Bootstrap | ☐ | ☐ | ☐ | ☐ |
-| Tests responsive | ☐ | ☐ | ☐ | ☐ |
+| Structure d'une page HTML | ☐ | ☐ | ☐ | ☒ |
+| Formulaire HTML | ☐ | ☐ | ☐ | ☒ |
+| CSS (sélecteurs, boîte, priorité) | ☐ | ☐ | ☒ | ☐ |
+| Grille Bootstrap | ☐ | ☐ | ☒ | ☐ |
+| Tests responsive | ☐ | ☐ | ☐ | ☒ |
 
 ---
 
