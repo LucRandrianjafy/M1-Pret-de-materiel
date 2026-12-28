@@ -2,14 +2,14 @@
 
 |  |  |
 | :---- | :---- |
-| **Numéro ETU** |  |
-| **Nom et prénom** |  |
-| **Date** |  |
+| **Numéro ETU** | ETU002587 |
+| **Nom et prénom** | RANDRIANJAFY Luc Andriamandimby |
+| **Date** | 28/12/2026 |
 | **Durée réelle** |  |
-| **Dépôt public** |  |
+| **Dépôt public** | [M1-Pret-de-materiel](https://github.com/LucRandrianjafy/M1-Pret-de-materiel) |
 | **Chemin de ce journal** | `journal/seance-03/journal-seance-03.md` |
 | **Dernier commit** |  |
-| **Système et version de PHP** |  |
+| **Système et version de PHP** | Windows / PHP 8.6.1 |
 
 ---
 
@@ -19,11 +19,11 @@ Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☐ | ☐ |
-| Écrire une expression régulière simple | ☐ | ☐ | ☐ | ☐ |
-| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☐ | ☐ | ☐ |
-| Notions de sécurité d'un serveur web | ☐ | ☐ | ☐ | ☐ |
+| Lire une requête HTTP (méthode, chemin) | ☐ | ☐ | ☒ | ☐ |
+| Écrire une expression régulière simple | ☐ | ☒ | ☐ | ☐ |
+| Organiser du code en plusieurs fichiers | ☐ | ☐ | ☒ | ☐ |
+| Utiliser les fonctions de mise en tampon (`ob_start`) | ☐ | ☒ | ☐ | ☐ |
+| Notions de sécurité d'un serveur web | ☐ | ☐ | ☒ | ☐ |
 
 Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez repérés à la fin du TP précédent.
 
@@ -33,8 +33,8 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
-|  | 1 |  |  |  |
-|  | 2 |  |  |  |
+| 9h | 1 | Un seul point d'entrée |  |  |
+| 9h30 | 2 |  |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -44,7 +44,16 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 
 **Partie 1 : quelle différence de comportement entre `/equipements` et `/equipements/` avant et après `rtrim` ? Pourquoi `public/` est-il passé en racine du serveur plutôt que `seance-03/` ?**
 
-> Réponse :
+**Réponse :**
+
+- Avant :
+  /equipements   ──►  /equipements
+  /equipements/  ──►  /equipements/
+- Après :
+  /equipements   ──►  /equipements
+  /equipements/  ──►  /equipements
+
+C'est `public/` au lieu de `seance-03` pour que le code source ne soit pas exposé
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
@@ -93,7 +102,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 - **Partie / niveau** :  
 - **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
+- **Prompt envoyé** :  diff entre ltrim et rtrim
 - **Réponse retenue (résumé)** :  
 - **Réponse rejetée ou modifiée, avec la raison** :  
 - **Vérification effectuée (documentation, test, relecture du code)** :  
