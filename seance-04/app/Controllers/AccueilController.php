@@ -1,5 +1,7 @@
 <?php
-namespace App\Controller;
+namespace App\Controllers;
+
+use App\Core\Controller;
 
 class AccueilController extends Controller
 {

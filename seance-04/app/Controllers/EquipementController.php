@@ -1,7 +1,8 @@
 <?php
-namespace App\Controller;
+namespace App\Controllers;
 
-use App\Model\Equipement;
+use App\Core\Controller;
+use App\Models\Equipement;
 
 class EquipementController extends Controller
 {

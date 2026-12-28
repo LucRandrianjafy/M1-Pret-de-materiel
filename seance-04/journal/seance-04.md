@@ -88,9 +88,9 @@ On regroupe la validation dans le modèle pour centraliser les règles métiers
 
 ## 4\. Expérience A de la partie 5 : modifier une règle de gestion
 
-- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :  
-- **Même modification dans la séance 2 : fichiers concernés** :  
-- **Conclusion sur la séparation des responsabilités** :
+- **Règle ajoutée (durée maximale de 14 jours) et fichiers modifiés** :  1 fichier — app/Model/Pret.php
+- **Même modification dans la séance 2 : fichiers concernés** :  1 fichier — form.php
+- **Conclusion sur la séparation des responsabilités** : règle centralisée dans le modèle 
 
 ---
 
@@ -143,8 +143,17 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
+- **Défi choisi** (A, B, C ou D) :  B. Prêts en retard
 - **Démarche suivie** :  
+
+. Modèle : ajout de enRetard() dans Pret.php (prêts non rendus dont la date prévue est dépassée).
+
+. Contrôleur : ajout de l'action enRetard() dans PretController.php.
+
+. Vue : création de retards.php listant les prêts en retard.
+
+. Route : ajout de /prets/retards dans config/routes.php.
+
 - **Résultat** (captures dans `journal/seance-04/captures/`) :  
 - **Limites constatées** :
 
@@ -153,12 +162,21 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 ## 8\. Auto-évaluation finale (sans IA, de mémoire)
 
 **1\. Rôle du modèle, de la vue et du contrôleur, en une phrase chacun**
+- Modèle : gère l'accès aux données et la logique métier 
+- Vue : affiche les données à l'utilisateur
+- Controleur : coordonne le modèle et la vue
 
 **2\. Deux règles de dépendance entre modèle, vue et contrôleur**
+- Controleur dépend du modèle et de la vue
+- Modèle est indépendant
 
 **3\. Rôle du chargeur automatique et association d'une classe à un fichier**
 
+Le nom de la classe et son namespace déterminent le chemin du fichier
+
 **4\. Pourquoi tester un modèle sans passer par le navigateur ?**
+
+Pour pouvoir isoler la logique métier 
 
 **5\. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
 

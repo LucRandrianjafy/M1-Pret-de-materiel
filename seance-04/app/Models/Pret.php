@@ -114,4 +114,19 @@ class Pret
             throw $e;
         }
     }
+    
+    public static function enRetard(): array
+    {
+        $stmt = Database::connecter()->query(
+            "SELECT p.id, p.emprunteur, p.email,
+                    p.date_sortie, p.date_retour_prevue,
+                    e.reference, e.designation, e.id AS equipement_id
+            FROM prets p
+            JOIN equipements e ON e.id = p.equipement_id
+            WHERE p.date_retour_effective IS NULL
+            AND p.date_retour_prevue < date('now')
+            ORDER BY p.date_retour_prevue"
+        );
+        return $stmt->fetchAll();
+    }
 }

@@ -1,8 +1,9 @@
 <?php
-namespace App\Controller;
+namespace App\Controllers;
 
-use App\Model\Equipement;
-use App\Model\Pret;
+use App\Core\Controller;
+use App\Models\Equipement;
+use App\Models\Pret;
 
 class PretController extends Controller
 {
@@ -91,5 +92,14 @@ class PretController extends Controller
 
         flash('Retour enregistré.');
         $this->rediriger('/equipements');
+    }
+
+    public function retards(): void
+    {
+        $prets = Pret::enRetard();
+
+        $this->vue('retards', [
+            'prets' => $prets,
+        ], 'Prêts en retard');
     }
 }

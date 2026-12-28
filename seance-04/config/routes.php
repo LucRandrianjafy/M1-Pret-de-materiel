@@ -1,7 +1,7 @@
 <?php
-use App\Controller\AccueilController;
-use App\Controller\EquipementController;
-use App\Controller\PretController;
+use App\Controllers\AccueilController;
+use App\Controllers\EquipementController;
+use App\Controllers\PretController;
 
 return [
     ['GET',  '#^/$#',                   [AccueilController::class,    'index']],
@@ -10,4 +10,5 @@ return [
     ['GET',  '#^/prets/nouveau$#',      [PretController::class,       'formulaire']],
     ['POST', '#^/prets/nouveau$#',      [PretController::class,       'enregistrer']],
     ['POST', '#^/prets/(\d+)/retour$#', [PretController::class,       'retour']],
+    ['GET', '#^/prets/retards$#', [PretController::class, 'retards']],
 ];
