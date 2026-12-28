@@ -35,7 +35,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | :---- | :---- | :---- | :---- | :---- |
 | 9h | 1 | Un seul point d'entrée |  |  |
 | 9h30 | 2 | Le routeur |  |  |
-|  | 3 |  |  |  |
+| 10h | 3 | Migrer l'application |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
@@ -57,7 +57,11 @@ C'est `public/` au lieu de `seance-03` pour que le code source ne soit pas expos
 
 **Partie 2 : que signifie l'opérateur `...` dans `$action(...)` ? Pourquoi distinguer 404 et 405 ? Quel est l'intérêt de convertir les paramètres en entiers à cet endroit ?**
 
-> Réponse :
+**Réponse :** 
+
+- L'opérateur `...` dans `$action(...)` sépare les éléments d'un tableau pour les passer un par un à la fonction
+- On distingue 404 et 405 parce que : 404 veut dire que la route n'existe pas et 405 veut dire que la route existe bien mais tu n'as pas l'autorisation pour de l'appeler
+- On convertit en entier parce que la valeur capturée peut-être en texte 
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
@@ -100,7 +104,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  
+- **Partie / niveau** :  Partie 1 - Niveau 1
 - **Essai seul avant le prompt (durée, résultat)** :  
 - **Prompt envoyé** : Donner moi la différence entre ltrim et rtrim
 - **Réponse retenue (résumé)** : rtrim supprime les caractères de droite, ltrim fait l'inverse  
@@ -110,10 +114,10 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
-- **Réponse retenue (résumé)** :  
+- **Partie / niveau** :  Partie 2 - Niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : Essaie d'enlever `...` dans le code pour voir le comportement
+- **Prompt envoyé** : Quel est l'intérêt de `...` dans `$action(...` ?
+- **Réponse retenue (résumé)** : cela aide à séparer les éléments d'un tableau pour les passer un par un à la fonction
 - **Réponse rejetée ou modifiée, avec la raison** :  
 - **Vérification effectuée (documentation, test, relecture du code)** :  
 - **Apprentissage (une phrase, avec vos mots)** :

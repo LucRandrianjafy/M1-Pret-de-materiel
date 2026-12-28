@@ -12,3 +12,45 @@ function erreur(int $code, string $message): void
     echo $code . ' — ' . $message;
     exit;
 }
+
+function e(?string $texte): string
+{
+    return htmlspecialchars($texte ?? '', ENT_QUOTES, 'UTF-8');
+}
+
+function classe_etat(string $etat): string
+{
+    return match ($etat) {
+        'Disponible' => 'bg-success',
+        'Prêté'      => 'bg-warning text-dark',
+        'En panne'   => 'bg-danger',
+        default      => 'bg-secondary',
+    };
+}
+
+function url(string $chemin): string
+{
+    return rtrim($chemin, '/') ?: '/';
+}
+
+function vue(string $gabarit, array $donnees = [], string $titre = ''): string
+{
+    $fichier = RACINE . '/templates/' . $gabarit . '.php';
+
+    if (!is_file($fichier)) {
+        throw new RuntimeException("Gabarit introuvable : $fichier");
+    }
+
+    extract($donnees);
+    $titre = $titre !== '' ? $titre : ($donnees['titre'] ?? '');
+
+    ob_start();
+    require $fichier;
+    return ob_get_clean();
+}
+
+function rediriger(string $chemin): void
+{
+    header('Location: ' . url($chemin));
+    exit;
+}
