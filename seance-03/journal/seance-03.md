@@ -34,7 +34,7 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
 | 9h | 1 | Un seul point d'entrée |  |  |
-| 9h30 | 2 |  |  |  |
+| 9h30 | 2 | Le routeur |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
@@ -102,8 +102,8 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 - **Partie / niveau** :  
 - **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  diff entre ltrim et rtrim
-- **Réponse retenue (résumé)** :  
+- **Prompt envoyé** : Donner moi la différence entre ltrim et rtrim
+- **Réponse retenue (résumé)** : rtrim supprime les caractères de droite, ltrim fait l'inverse  
 - **Réponse rejetée ou modifiée, avec la raison** :  
 - **Vérification effectuée (documentation, test, relecture du code)** :  
 - **Apprentissage (une phrase, avec vos mots)** :
