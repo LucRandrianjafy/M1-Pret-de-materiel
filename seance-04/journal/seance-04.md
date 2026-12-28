@@ -34,7 +34,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 | :---- | :---- | :---- | :---- | :---- |
 | 14h | 1 | Les modèles |  |  |
-|  | 2 |  |  |  |
+| 14h30 | 2 | Chargeur automatique et point d'entrée  |  |  |
 |  | 3 |  |  |  |
 |  | 4 |  |  |  |
 |  | 5 |  |  |  |
