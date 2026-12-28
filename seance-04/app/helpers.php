@@ -35,7 +35,7 @@ function url(string $chemin): string
 
 function vue(string $gabarit, array $donnees = [], string $titre = ''): string
 {
-    $fichier = RACINE . '/templates/' . $gabarit . '.php';
+    $fichier = RACINE . '/app/Views/' . $gabarit . '.php';
 
     if (!is_file($fichier)) {
         throw new RuntimeException("Gabarit introuvable : $fichier");
