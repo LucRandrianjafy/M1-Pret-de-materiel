@@ -35,8 +35,8 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | :---- | :---- | :---- | :---- | :---- |
 | 14h | 1 | Les modèles |  |  |
 | 14h30 | 2 | Chargeur automatique et point d'entrée  |  |  |
-|  | 3 |  |  |  |
-|  | 4 |  |  |  |
+| 15h | 3 | Controleur et routeur |  |  |
+| 15h45 | 4 | Tester les modèles sans navigateur |  |  |
 |  | 5 |  |  |  |
 |  | 6 |  |  |  |
 
@@ -51,15 +51,20 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 
 **Partie 2 : quand PHP appelle-t-il la fonction du chargeur ? Que se passe-t-il si le nom du fichier ne correspond pas au nom de la classe ?**
 
-> Réponse :
+**Réponse :**  
+- La fonction du chargeur est appelé au moment où une classe est utilisée pour la première fois
+- Si le nom du fichier ne correspond pas alors l'autoloader ne fait rien et il y a un fatal error
 
 **Partie 3 : pourquoi la méthode `erreur()` du contrôleur de base est-elle publique ? Que gagne-t-on à regrouper la validation dans le modèle ?**
 
-> Réponse :
+**Réponse :**  
+On regroupe la validation dans le modèle pour centraliser les règles métiers
 
 **Partie 4 : quelles parties de l'application restent impossibles à tester ainsi, et pourquoi ?**
 
-> Réponse :
+**Réponse :**  
+- Les vues : Elles produisent du HTML en texte mais pas le rendu visuel
+- Les controleurs : ils dependent du contexte HTTP 
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
@@ -93,9 +98,9 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :  
+- **Partie / niveau** :  Partie 1 - Niveau 1
 - **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
+- **Prompt envoyé** :  difference entre this et self
 - **Réponse retenue (résumé)** :  
 - **Réponse rejetée ou modifiée, avec la raison** :  
 - **Vérification effectuée (documentation, test, relecture du code)** :  
