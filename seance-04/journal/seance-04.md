@@ -37,7 +37,7 @@ Notez aussi lesquelles des trois limites de la séance 3 la séance 4 doit trait
 | 14h30 | 2 | Chargeur automatique et point d'entrée  |  |  |
 | 15h | 3 | Controleur et routeur |  |  |
 | 15h45 | 4 | Tester les modèles sans navigateur |  |  |
-|  | 5 |  |  |  |
+| 16h30 | 5 | Mesurer la séparation |  |  |
 |  | 6 |  |  |  |
 
 ### Questions posées par le TP
@@ -68,7 +68,9 @@ On regroupe la validation dans le modèle pour centraliser les règles métiers
 
 **Partie 5 : combien de fichiers la règle des 14 jours a-t-elle demandé de modifier, et lesquels ? Comment se compare l'effort avec celui de la séance 2 ?**
 
-> Réponse :
+**Réponse :**  
+- Un seul fichier, `models/Pret.php`
+- Comparé à la séance 2, c'est plus propre et plus facile à trouver : la règle est centralisée dans le modèle, alors qu'en séance 2 la validation était mélangée au HTML dans chaque page.
 
 ---
 
@@ -76,11 +78,11 @@ On regroupe la validation dans le modèle pour centraliser les règles métiers
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 | :---- | :---- | :---- |
-| Nombre de vérifications écrites et nombre réussies |  |  |
-| `grep -rn "Database" app/Controllers app/Views` |  |  |
-| \`grep \-rnE "echo | \<html | \<div" app/Models\` |
-| \`grep \-rnE "\$\_GET | \$\_POST" app/Models app/Views\` |  |
-| Routes de la séance 3 conservées (codes 200, 404, 405, 302\) |  |  |
+| Nombre de vérifications écrites et nombre réussies | 22 vérifications, 22 réussies (toutes affichent OK) | Oui |
+| `grep -rn "Database" app/Controllers app/Views` | Aucun résultat | Oui |
+| \`grep \-rnE "echo | Aucun résultat | \<div" app/Models\` |
+| \`grep \-rnE "\$\_GET | \$\_POST" app/Models app/Views\` | Oui |
+| Routes de la séance 3 conservées (codes 200, 404, 405, 302\) | GET / → 200 · GET /equipements → 200 · GET /equipements/1 → 200 · GET /equipements/999 → 404 · GET /equipements/abc → 404 · POST /equipements → 405 · GET /prets/1/retour → 405 · POST /prets/1/retour → 302 · GET /index.php → 404 | Oui |
 
 ---
 
@@ -108,15 +110,24 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 2
 
-- **Partie / niveau** :  
-- **Essai seul avant le prompt (durée, résultat)** :  
-- **Prompt envoyé** :  
+- **Partie / niveau** :  Partie 4 - Niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : J'ai créé quelques fonctions de test pour vérifier les modèles
+- **Prompt envoyé** : Donne-moi d'autres fonctions comme celles-ci pour mon test  
 - **Réponse retenue (résumé)** :  
 - **Réponse rejetée ou modifiée, avec la raison** :  
 - **Vérification effectuée (documentation, test, relecture du code)** :  
 - **Apprentissage (une phrase, avec vos mots)** :
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
+### Échange n° 3
+
+- **Partie / niveau** : 
+- **Essai seul avant le prompt (durée, résultat)** : 
+- **Prompt envoyé** : Améliorer le rendu de mon journal.md
+- **Réponse retenue (résumé)** :  
+- **Réponse rejetée ou modifiée, avec la raison** :  
+- **Vérification effectuée (documentation, test, relecture du code)** :  
+- **Apprentissage (une phrase, avec vos mots)** :
+
 
 ---
 

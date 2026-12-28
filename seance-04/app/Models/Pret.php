@@ -47,6 +47,8 @@ class Pret
             $erreurs[] = "Les dates de sortie et de retour sont obligatoires.";
         } elseif ($date_retour < $date_sortie) {
             $erreurs[] = "La date de retour doit être postérieure ou égale à la date de sortie.";
+        } elseif ((strtotime($date_retour) - strtotime($date_sortie)) / 86400 > 14) {
+            $erreurs[] = "Un prêt ne peut pas dépasser 14 jours.";
         }
 
         return $erreurs;
