@@ -36,9 +36,9 @@ Notez aussi, en trois lignes, les trois défauts de la séance 2 que vous avez r
 | 9h | 1 | Un seul point d'entrée |  |  |
 | 9h30 | 2 | Le routeur |  |  |
 | 10h | 3 | Migrer l'application |  |  |
-|  | 4 |  |  |  |
-|  | 5 |  |  |  |
-|  | 6 |  |  |  |
+| 10h30 | 4 | test routeur |  |  |
+| 11h | 5 | Dossier public |  |  |
+| 13h | 6 | Message de confirmation |  |  |
 
 ### Questions posées par le TP
 
@@ -65,14 +65,16 @@ C'est `public/` au lieu de `seance-03` pour que le code source ne soit pas expos
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-**Réponse :**  
+**Réponse :**
 
 - Seulement `public/index.php`
 - Les anciennes pages contennaient à la fois logique métier, connexion base et affichage
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
-> Réponse :
+**Réponse :**  
+
+Tout se qui est sensible doit être placé hors de `public/`
 
 ---
 
@@ -87,8 +89,8 @@ C'est `public/` au lieu de `seance-03` pour que le code source ne soit pas expos
 | `GET /equipements/abc` | 	404 — Page introuvable | Oui |
 | `POST /equipements` | 405 — Méthode non autorisée | Oui |
 | `GET /prets/3/retour` | 405 — Méthode non autorisée | Oui |
-| `POST /prets/3/retour` (prêt déjà rendu) |  | Oui |
-| `GET /index.php` |  | Oui |
+| `POST /prets/3/retour` (prêt déjà rendu) | 302 — redirection vers /equipements | Oui |
+| `GET /index.php` | 404 — Page introuvable | Oui |
 
 ---
 
@@ -96,8 +98,8 @@ C'est `public/` au lieu de `seance-03` pour que le code source ne soit pas expos
 
 - **Adresse testée et code obtenu pour `/pret.sqlite` avec la base dans `public/`** :  
 - **Codes obtenus pour `/src/db.php`, `/templates/layout.php`, `/data/pret.sqlite` avec la base remise dans `data/`** :  
-- **Explication du risque** :  
-- **Règle d'architecture retenue** :
+- **Explication du risque** :  On pourra télécharger la base si on le met dans `public/`
+- **Règle d'architecture retenue** : Ne pas mettre des fichiers sensibles dans `public/`
 
 ---
 
@@ -141,8 +143,8 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7\. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :  
-- **Démarche suivie** :  
+- **Défi choisi** (A, B, C ou D) :  B
+- **Démarche suivie** : Création de session dans l'index
 - **Résultat** (captures dans `journal/seance-03/captures/`) :  
 - **Limites constatées** :
 
@@ -152,15 +154,27 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1\. Définissez le point d'entrée unique et indiquez le problème de la séance 2 qu'il résout**
 
+Le point d'entrée unique est `public/index.php`, maintenant on centralise le routage dans ce seul fichier et plus dans chaque fichier php 
+
 **2\. Pourquoi `public/` est-il le seul dossier exposé par le serveur ?**
+
+Pour que le code source ne soit jamais exposé
 
 **3\. Que contient `$_SERVER['REQUEST_URI']` et comment isole-t-on le chemin ?**
 
+Elle contient l'url après le nom de domaine
+
 **4\. Quelle différence entre une erreur 404 et une erreur 405 ?**
+- 404 - L'adresse n'existe pas
+- 405 - L'adresse existe mais pas pour cette méthode
 
 **5\. Quel est le rôle de `ob_start()` et `ob_get_clean()` dans la fonction `vue()` ?**
+- `ob_start()` Ouvre une boite pour y afficher des contenus
+- `ob_get_clean()` Ferme la boîte et donne son contenu sous forme de texte
 
 **6\. Deux défauts de l'organisation actuelle (fonctions globales, SQL dans les actions...)**
+- Le risque que 2 methodes ou variables ont le meme nom
+- Duplication des requetes acces base 
 
 ---
 

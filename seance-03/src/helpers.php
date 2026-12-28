@@ -54,3 +54,18 @@ function rediriger(string $chemin): void
     header('Location: ' . url($chemin));
     exit;
 }
+
+function flash(string $message): void
+{
+    $_SESSION['flash'] = $message;
+}
+
+function lire_flash(): ?string
+{
+    if (!isset($_SESSION['flash'])) {
+        return null;
+    }
+    $message = $_SESSION['flash'];
+    unset($_SESSION['flash']);
+    return $message;
+}

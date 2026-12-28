@@ -33,6 +33,15 @@
 </nav>
 
 <main class="container my-4 flex-grow-1">
+
+    <?php $flash = lire_flash(); ?>
+    <?php if ($flash !== null): ?>
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <?= e($flash) ?>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Fermer"></button>
+        </div>
+    <?php endif; ?>
+
     <?= $contenu ?>
 </main>
 

@@ -159,6 +159,8 @@ function action_enregistrer(): void
 
             $pdo->commit();
 
+            flash('Prêt enregistré.');
+
             rediriger('/equipements/' . $equipement);
         } catch (PDOException $e) {
             $pdo->rollBack();
@@ -202,6 +204,8 @@ function action_retour(int $id): void
     $pdo->prepare(
         "UPDATE equipements SET etat = 'Disponible' WHERE id = ?"
     )->execute([$id]);
+
+    flash('Retour enregistré.');
 
     rediriger('/equipements');
 }
