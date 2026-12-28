@@ -65,7 +65,10 @@ C'est `public/` au lieu de `seance-03` pour que le code source ne soit pas expos
 
 **Partie 3 : combien de fichiers PHP sont accessibles directement depuis le navigateur ? Que contenait chaque ancienne page que vous avez désormais écrit une seule fois ?**
 
-> Réponse :
+**Réponse :**  
+
+- Seulement `public/index.php`
+- Les anciennes pages contennaient à la fois logique métier, connexion base et affichage
 
 **Partie 5 : quelle règle d'architecture déduisez-vous pour les fichiers de configuration, les mots de passe et les bases de données ?**
 
@@ -77,15 +80,15 @@ C'est `public/` au lieu de `seance-03` pour que le code source ne soit pas expos
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 | :---- | :---- | :---- |
-| `GET /` |  |  |
-| `GET /equipements/` |  |  |
-| `GET /equipements/3?q=x` |  |  |
-| `GET /equipements/999` |  |  |
-| `GET /equipements/abc` |  |  |
-| `POST /equipements` |  |  |
-| `GET /prets/3/retour` |  |  |
-| `POST /prets/3/retour` (prêt déjà rendu) |  |  |
-| `GET /index.php` |  |  |
+| `GET /` | 200 — page d'accueil | Oui |
+| `GET /equipements/` | 200 — liste des équipements | Oui |
+| `GET /equipements/3?q=x` | 200 — fiche de l'équipement 3 | Oui |
+| `GET /equipements/999` | 404 — Équipement introuvable | Oui |
+| `GET /equipements/abc` | 	404 — Page introuvable | Oui |
+| `POST /equipements` | 405 — Méthode non autorisée | Oui |
+| `GET /prets/3/retour` | 405 — Méthode non autorisée | Oui |
+| `POST /prets/3/retour` (prêt déjà rendu) |  | Oui |
+| `GET /index.php` |  | Oui |
 
 ---
 
