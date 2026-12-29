@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU002587 |
 | **Nom et prénom** | RANDRIANJAFY Luc Andriamandimby  |
 | **Date** | 28/11/2026 |
-| **Durée réelle** |  |
+| **Durée réelle** | 3h |
 | **Dépôt public** | [M1-Pret-de-materiel](https://github.com/LucRandrianjafy/M1-Pret-de-materiel) |
 | **Chemin de ce journal** | `journal/seance-04/journal-seance-04.md` |
 | **Dernier commit** |  |
@@ -179,6 +179,8 @@ Le nom de la classe et son namespace déterminent le chemin du fichier
 Pour pouvoir isoler la logique métier 
 
 **5\. Différence entre une méthode `static` et une méthode d'instance, avec un exemple de chaque dans l'application**
+- static : appartient à la classe elle-même
+- methode d'instance : appartient à un objet créé à partir de la classe
 
 **6\. Deux limites de ce MVC fait maison**
 
@@ -186,10 +188,10 @@ Pour pouvoir isoler la logique métier
 
 ## 9\. Bilan
 
-- **Une notion maintenant claire** :  
+- **Une notion maintenant claire** :  Notion d'autoload
 - **Une notion encore floue** :  
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :  
-- **Part du travail assistée par l'IA** (estimation en %) :  
+- **Part du travail assistée par l'IA** (estimation en %) :  45%
 - **Trois éléments de code écrits à la main qu'une bibliothèque pourrait fournir (pour la séance 5\)** : 1\. 2\. 3\.  
 - **Question à poser en début de séance 5** :
 
@@ -197,11 +199,11 @@ Pour pouvoir isoler la logique métier
 
 | Compétence | 1 | 2 | 3 | 4 |
 | :---- | :---- | :---- | :---- | :---- |
-| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☐ | ☐ |
-| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☐ | ☐ |
-| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☐ | ☐ |
-| Écrire un test automatisé simple | ☐ | ☐ | ☐ | ☐ |
-| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☐ | ☐ |
+| Écrire une classe PHP (méthodes, propriétés, `static`) | ☐ | ☐ | ☒ | ☐ |
+| Utiliser les espaces de noms et le chargement automatique | ☐ | ☐ | ☒ | ☐ |
+| Séparer modèle, vue et contrôleur | ☐ | ☐ | ☒ | ☐ |
+| Écrire un test automatisé simple | ☐ | ☐ | ☒ | ☐ |
+| Expliquer une règle de dépendance entre couches | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
