@@ -4,6 +4,7 @@ require __DIR__ . '/../config/config.php';
 require RACINE . '/app/helpers.php';
 
 Flight::set('flight.views.path', RACINE . '/app/Views');
+Flight::set('flight.log_errors', true);
 
 require RACINE . '/config/routes.php';
 

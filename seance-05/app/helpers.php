@@ -5,11 +5,20 @@ function chemin_courant(): string
     return $chemin === '/' ? '/' : rtrim($chemin, '/');
 }
 
-function erreur(int $code, string $message): void
+function erreur(int $code, string $message): never
 {
     http_response_code($code);
-    header('Content-Type: text/plain; charset=UTF-8');
-    echo $code . ' — ' . $message;
+
+    Flight::render('erreur', [
+        'code'    => $code,
+        'message' => $message,
+    ], 'contenu');
+
+    Flight::render('layout', [
+        'titre'  => 'Erreur ' . $code,
+        'chemin' => chemin_courant(),
+    ]);
+
     exit;
 }
 
@@ -33,22 +42,6 @@ function url(string $chemin): string
     return rtrim($chemin, '/') ?: '/';
 }
 
-function vue(string $gabarit, array $donnees = [], string $titre = ''): string
-{
-    $fichier = RACINE . '/app/Views/' . $gabarit . '.php';
-
-    if (!is_file($fichier)) {
-        throw new RuntimeException("Gabarit introuvable : $fichier");
-    }
-
-    extract($donnees);
-    $titre = $titre !== '' ? $titre : ($donnees['titre'] ?? '');
-
-    ob_start();
-    require $fichier;
-    return ob_get_clean();
-}
-
 function rediriger(string $chemin): void
 {
     header('Location: ' . url($chemin));
@@ -68,4 +61,15 @@ function lire_flash(): ?string
     $message = $_SESSION['flash'];
     unset($_SESSION['flash']);
     return $message;
+}
+
+function afficher(string $gabarit, array $donnees = [], string $titre = ''): void
+{
+    $donnees['titre'] = $donnees['titre'] ?? $titre;
+
+    Flight::render($gabarit, $donnees, 'contenu');
+    Flight::render('layout', [
+        'titre'  => $titre,
+        'chemin' => chemin_courant(),
+    ]);
 }

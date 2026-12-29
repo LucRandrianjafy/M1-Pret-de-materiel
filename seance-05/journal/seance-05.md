@@ -35,7 +35,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 |---|---|---|---|---|
 | 18h| 1 | Chargeur de Composer | | |
 | 18h30 | 2 | Première route Flight  | | |
-| | 3 | | | |
+| 19h | 3 | Migrer les contrôleurs et les vues | Migrations des contrôleurs | |
 | | 4 | | | |
 | | 5 | | | |
 | | 6 | | | |
@@ -58,7 +58,9 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
-> Réponse :
+**Réponse :**  
+- Flight prend en charge le socle HTTP, rendu de vues et redirection
+- Elémént restant à ma charge est l'accès base
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 

@@ -28,8 +28,8 @@
                        href="/prets/nouveau">Nouveau prêt</a>
                 </li>
                 <li class="nav-item">
-                    <a class="nav-link <?= str_starts_with($chemin, '/prets/retards') ? 'active' : '' ?>"
-                    href="<?= e(url('/prets/retards')) ?>">Retards</a>
+                    <a class="nav-link <?= str_starts_with($chemin ?? '', '/prets/retards') ? 'active' : '' ?>"
+                    href="/prets/retards">Retards</a>
                 </li>
             </ul>
         </div>
@@ -38,7 +38,7 @@
 
 <main class="container my-4 flex-grow-1">
 
-    <?php $flash = lire_flash(); ?>
+    <?php $flash = $_SESSION['flash'] ?? null; unset($_SESSION['flash']); ?>
     <?php if ($flash !== null): ?>
         <div class="alert alert-success alert-dismissible fade show" role="alert">
             <?= e($flash) ?>

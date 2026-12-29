@@ -1,12 +1,14 @@
 <?php
 namespace App\Controllers;
 
-use App\Core\Controller;
+use Flight;
 
-class AccueilController extends Controller
+class AccueilController
 {
-    public function index(): void
+    public static function index(): void
     {
-        $this->vue('accueil', [], NOM_APPLICATION);
+        afficher('accueil', [
+            'titre' => NOM_APPLICATION,
+        ], NOM_APPLICATION);
     }
 }

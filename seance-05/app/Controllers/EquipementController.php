@@ -3,6 +3,7 @@ namespace App\Controllers;
 
 use Flight;
 use App\Models\Equipement;
+use App\Models\Pret;
 
 class EquipementController
 {
@@ -20,16 +21,17 @@ class EquipementController
             );
         }
 
-        Flight::render('list', [
+        afficher('list', [
             'equipements' => $equipements,
             'q'           => $q,
             'etat'        => $etat,
             'titre'       => 'Équipements',
-        ]);
+        ], 'Équipements');
     }
 
-    public static function detail(int $id): void
+    public static function detail(string $id): void
     {
+        $id = (int) $id;
         $equipement = Equipement::trouver($id);
 
         if ($equipement === false) {
@@ -37,9 +39,10 @@ class EquipementController
             return;
         }
 
-        Flight::render('detail', [
+        afficher('detail', [
             'equipement' => $equipement,
+            'prets'      => Pret::deEquipement($id),
             'titre'      => $equipement['designation'],
-        ]);
+        ], $equipement['designation']);
     }
 }
