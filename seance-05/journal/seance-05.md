@@ -5,7 +5,7 @@
 | **Numéro ETU** | ETU002587 |
 | **Nom et prénom** | RANDRIANJAFY Luc Andriamandimby |
 | **Date** | 28/11/2026 |
-| **Durée réelle** | |
+| **Durée réelle** | 3h |
 | **Dépôt public** | [M1-Pret-de-materiel](https://github.com/LucRandrianjafy/M1-Pret-de-materiel) |
 | **Chemin de ce journal** | `journal/seance-05/journal-seance-05.md` |
 | **Dernier commit** | |
@@ -38,7 +38,8 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 19h | 3 | Migrer les contrôleurs et les vues | Migrations des contrôleurs | |
 | 19h45 | 4 | Tableau de comparaison | | |
 | 20h | 5 | Lire le code d'une bibliothèque | | |
-| | 6 | | | |
+| 20h30 | 6 | Défi C : Page d'erreur générale
+ | | |
 
 ### Questions posées par le TP
 
@@ -136,8 +137,6 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** :
 
-*(Dupliquez le bloc autant de fois que nécessaire.)*
-
 ---
 
 ## 6. Erreurs et corrections
@@ -152,9 +151,8 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
-- **Résultat** (captures dans `journal/seance-05/captures/`) :
+- **Défi choisi** (A, B, C ou D) : C
+- **Démarche suivie** : Ajout d'un gestionnaire d'erreur dans `index.php` **Résultat** (captures dans `journal/seance-05/captures/`) :
 - **Limites constatées** :
 
 ---
@@ -163,33 +161,33 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Apport de Composer à un projet PHP**
 
-> 
+> Bibliothèque et Gestion des dépendances
 
 **2. Pourquoi versionner `composer.lock` mais pas `vendor/` ?**
 
-> 
+> Pour que ce soit les versions exactes qui sont installées
 
 **3. Comment Flight associe-t-il une route à une méthode de contrôleur ?**
 
-> 
+> Flight vérifie la méthode HTTP et l'adresse.
 
 **4. Un comportement de Flight qui a différé de votre routeur de la séance 4**
 
-> 
+> Flight transmet les paramètres d'URL comme des chaînes. Mon routeur les convertissait en nombres.
 
 **5. Deux éléments que Flight ne fournit pas et que l'application doit toujours écrire**
 
-> 
+> Accès base et validation des données
 
 **6. Une raison d'utiliser un micro-framework et une raison de s'en passer**
 
-> 
+> Il est léger et simple à utiliser, mais il faut écrire soi-même plusieurs fonctions.
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
+- **Une notion maintenant claire** : composer
 - **Une notion encore floue** :
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
 - **Part du travail assistée par l'IA** (estimation en %) :
@@ -203,11 +201,11 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☐ | ☐ |
-| Déclarer des routes avec contraintes | ☐ | ☐ | ☐ | ☐ |
-| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☐ | ☐ |
-| Lire le code source d'une bibliothèque | ☐ | ☐ | ☐ | ☐ |
-| Comparer code maison et framework | ☐ | ☐ | ☐ | ☐ |
+| Utiliser Composer (`require`, `install`, `dump-autoload`) | ☐ | ☐ | ☒ | ☐ |
+| Déclarer des routes avec contraintes | ☐ | ☐ | ☒ | ☐ |
+| Lire et produire une requête et une réponse HTTP avec un framework | ☐ | ☐ | ☒ | ☐ |
+| Lire le code source d'une bibliothèque | ☐ | ☐ | ☒ | ☐ |
+| Comparer code maison et framework | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
