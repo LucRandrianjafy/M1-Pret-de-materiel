@@ -1,15 +1,15 @@
 <?php
 namespace App\Controllers;
 
-use App\Core\Controller;
+use Flight;
 use App\Models\Equipement;
 
-class EquipementController extends Controller
+class EquipementController
 {
-    public function liste(): void
+    public static function liste(): void
     {
-        $q    = $this->requete->get('q');
-        $etat = $this->requete->get('etat');
+        $q    = trim((string) (Flight::request()->query->q ?? ''));
+        $etat = trim((string) (Flight::request()->query->etat ?? ''));
 
         $equipements = Equipement::tous($q);
 
@@ -20,23 +20,26 @@ class EquipementController extends Controller
             );
         }
 
-        $this->vue('list', [
+        Flight::render('list', [
             'equipements' => $equipements,
             'q'           => $q,
             'etat'        => $etat,
-        ], 'Équipements');
+            'titre'       => 'Équipements',
+        ]);
     }
 
-    public function detail(int $id): void
+    public static function detail(int $id): void
     {
         $equipement = Equipement::trouver($id);
 
         if ($equipement === false) {
-            $this->erreur(404, 'Équipement introuvable.');
+            Flight::notFound();
+            return;
         }
 
-        $this->vue('detail', [
+        Flight::render('detail', [
             'equipement' => $equipement,
-        ], $equipement['designation']);
+            'titre'      => $equipement['designation'],
+        ]);
     }
 }

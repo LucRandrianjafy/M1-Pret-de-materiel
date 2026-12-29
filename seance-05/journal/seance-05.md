@@ -34,7 +34,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 18h| 1 | Chargeur de Composer | | |
-| | 2 | | | |
+| 18h30 | 2 | Première route Flight  | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -51,7 +51,10 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 
 **Partie 2 : qui crée l'objet contrôleur : votre code ou Flight ? Que se passe-t-il si une méthode de contrôleur déclare un paramètre `int $id` ? Notez le message d'erreur exact et son explication.**
 
-> Réponse :
+**Réponse :**  
+- C'est Flight
+- Si une méthode de contrôleur déclare un paramètre `int $id` alors il y a un TypeError 
+- `Fatal error: Uncaught TypeError: App\Controllers\EquipementController::detail(): Argument #1 ($id) must be of type int, string given` : la chaîne ne peut pas être convertie en entier
 
 **Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
 
@@ -92,23 +95,23 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 
 ### Échange n° 1
 
-- **Partie / niveau** :
+- **Partie / niveau** : Partie 01 - Niveau 01
 - **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Prompt envoyé** : C'est quoi la particularité de Flight PHP
+- **Réponse retenue (résumé)** : Flight est un micro-framework PHP léger et minimaliste permettant de développer rapidement des applications web et des API REST.
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** :
 
 ### Échange n° 2
 
-- **Partie / niveau** :
+- **Partie / niveau** : Partie 01 - Niveau 01
 - **Essai seul avant le prompt (durée, résultat)** :
-- **Prompt envoyé** :
-- **Réponse retenue (résumé)** :
+- **Prompt envoyé** : A quoi sert composer ?
+- **Réponse retenue (résumé)** : Il sert à installer des bibliothèques et frameworks PHP ainsi que de gérer les dépendances d'un projet et leurs versions.
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
-- **Apprentissage (une phrase, avec vos mots)** :
+- **Apprentissage (une phrase, avec vos mots)** : Composer est un gestionnaire de dépendances pour PHP.
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
