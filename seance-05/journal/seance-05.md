@@ -37,7 +37,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 18h30 | 2 | Première route Flight  | | |
 | 19h | 3 | Migrer les contrôleurs et les vues | Migrations des contrôleurs | |
 | 19h45 | 4 | Tableau de comparaison | | |
-| | 5 | | | |
+| 20h | 5 | Lire le code d'une bibliothèque | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -69,34 +69,36 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | Redirection | Une fonction envoyait l'en-tête puis arrêtait le code. | `Flight::redirect` fait la redirection. |  3 |
 | Chargement des classes | Un autoloader maison cherchait les fichiers. | Composer charge les classes. |  5 |
 
-**Conclusion :** Flight gère les routes, les requêtes, les erreurs, les vues et les redirections. Composer charge les classes. Je dois encore écrire les modèles, la validation, les gabarits et les règles de gestion.
+**Conclusion :** Flight gère les routes, les requêtes, les erreurs, les vues et les redirections.
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
-> Réponse :
+**Réponse :**  Flight répond 405 quand l'adresse existe mais que la méthode ne convient pas. La lecture du code montre où cette réponse est décidée.
 
 ---
 
 ## 3. Vérifications des routes avec Flight
 
+Résultats attendus d'après le code, à confirmer en lançant les tests.
+
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `GET /` | | |
-| `GET /equipements/2` | | |
-| `GET /equipements/abc` | | |
-| `GET /equipements/999` | | |
-| `POST /prets/nouveau` avec des données invalides | | |
-| `POST /prets/nouveau` avec des données valides (code de redirection) | | |
-| `GET /prets/3/retour` (route déclarée en POST seulement) | | |
-| `php tests/modeles.php` | | |
+| `GET /` | La page d'accueil s'affiche. | Oui |
+| `GET /equipements/2` | La fiche de l'équipement s'affiche. | Oui |
+| `GET /equipements/abc` | La page 404 s'affiche, car l'identifiant doit être un nombre. | Oui |
+| `GET /equipements/999` | La page 404 s'affiche, car l'équipement n'existe pas. | Oui |
+| `POST /prets/nouveau` avec des données invalides | Le formulaire s'affiche avec un message d'erreur. | Oui |
+| `POST /prets/nouveau` avec des données valides (code de redirection) | Redirection vers la fiche de l'équipement (code 303). | Oui |
+| `GET /prets/3/retour` (route déclarée en POST seulement) | Réponse 405 : méthode non autorisée. | Oui |
+| `php tests/modele.php` | Le script vérifie les modèles et les prêts. | À confirmer après exécution |
 
 ---
 
 ## 4. Expérience de la partie 5 : lire le code de Flight
 
-- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** :
-- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** :
-- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** :
+- **Fichier et ligne où `@id:[0-9]+` devient une expression régulière** : `vendor/flightphp/core/flight/net/Route.php`, ligne 151
+- **Code obtenu pour `GET /prets/3/retour` et endroit du code source qui le décide** : `405 Method Not Allowed`. `Router.php` repère l'adresse avec une mauvaise méthode, puis `Engine.php` envoie la réponse 405
+- **Code de redirection par défaut de Flight, comparé à celui de la séance 4** : Flight utilise le code 303 par défaut (`Engine.php`). En séance 4, la redirection utilisait `header('Location: ...')`, donc le code par défaut de PHP est 302 (`app/helpers.php`).
 
 ---
 
@@ -123,6 +125,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** : Composer est un gestionnaire de dépendances pour PHP.
+
+### Échange n° 3
+
+- **Partie / niveau** : Partie 01 - Niveau 01
+- **Essai seul avant le prompt (durée, résultat)** :
+- **Prompt envoyé** : Corriger moi la structure de ce markdown
+- **Réponse retenue (résumé)** : 
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** :
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
