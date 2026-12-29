@@ -36,7 +36,7 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 | 18h| 1 | Chargeur de Composer | | |
 | 18h30 | 2 | Première route Flight  | | |
 | 19h | 3 | Migrer les contrôleurs et les vues | Migrations des contrôleurs | |
-| | 4 | | | |
+| 19h45 | 4 | Tableau de comparaison | | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -56,11 +56,20 @@ Rappelez les trois éléments de code écrits à la main que vous aviez notés �
 - Si une méthode de contrôleur déclare un paramètre `int $id` alors il y a un TypeError 
 - `Fatal error: Uncaught TypeError: App\Controllers\EquipementController::detail(): Argument #1 ($id) must be of type int, string given` : la chaîne ne peut pas être convertie en entier
 
-**Partie 4 : quelle conclusion tirez-vous du tableau de comparaison : fonctions prises en charge par le micro-framework, et éléments restant à votre charge ?**
+## Partie 4 · Tableau de comparaison 
 
-**Réponse :**  
-- Flight prend en charge le socle HTTP, rendu de vues et redirection
-- Elémént restant à ma charge est l'accès base
+| Fonction | Séance 4 (code écrit par vous) | Séance 5 (Flight) | Lignes de code supprimées (estimation) |
+|---|---|---|---:|
+| Lecture de la méthode et du chemin | Le code lisait la méthode et l'adresse. | Flight lit la requête. |  5 |
+| Correspondance des routes | Le routeur comparait les adresses avec des expressions régulières. | Les routes sont déclarées avec `Flight::route`. |  8 |
+| Paramètres d'URL | Le routeur récupérait et convertissait les paramètres. | Flight récupère les paramètres de la route. |  4 |
+| Lecture de GET et POST | La classe `Request` lisait les données. | Flight donne accès aux données GET et POST. |  8 |
+| Rendu des vues | Le code appelait les vues et la mise en page. | Flight affiche les vues avec `Flight::render`. |  5 |
+| Réponses 404 et 405 | Le routeur vérifiait l'adresse et la méthode. | Flight gère les erreurs 404 et 405. |  8 |
+| Redirection | Une fonction envoyait l'en-tête puis arrêtait le code. | `Flight::redirect` fait la redirection. |  3 |
+| Chargement des classes | Un autoloader maison cherchait les fichiers. | Composer charge les classes. |  5 |
+
+**Conclusion :** Flight gère les routes, les requêtes, les erreurs, les vues et les redirections. Composer charge les classes. Je dois encore écrire les modèles, la validation, les gabarits et les règles de gestion.
 
 **Partie 5 : quelle différence de comportement avec votre routeur de la séance 4 ? Qu'apporte la lecture du code source par rapport à la documentation ?**
 
