@@ -1,0 +1,293 @@
+# Journal de la séance 6 : Docker
+
+| | |
+|---|---|
+| **Numéro ETU** | ETU002587 |
+| **Nom et prénom** | RANDRIANJAFY Luc Andriamandimby |
+| **Date** | 28/11/2026 |
+| **Durée réelle** | |
+| **Dépôt public** | [M1-Pret-de-materiel](https://github.com/LucRandrianjafy/M1-Pret-de-materiel) |
+| **Chemin de ce journal** | `journal/seance-06/journal-seance-06.md` |
+| **Dernier commit** | |
+| **Système et version de Docker** | Windows / PHP 8.6.1 |
+
+---
+
+## 1. Avant de commencer (3 min)
+
+Auto-évaluation de départ : cochez le niveau perçu, de 1 (jamais fait) à 4 (je pourrais l'enseigner).
+
+| Compétence | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Lancer et arrêter un conteneur | ☐ | ☐ | ☒ | ☐ |
+| Lire un `Dockerfile` | ☐ | ☒ | ☐ | ☐ |
+| Écrire un fichier Docker Compose | ☐ | ☒ | ☐ | ☐ |
+| Utiliser un volume pour conserver des données | ☐ | ☒ | ☐ | ☐ |
+| Configurer une application par variables d'environnement | ☐ | ☒ | ☐ | ☐ |
+
+Notez le résultat des commandes suivantes, ou le message d’erreur exact en cas d’échec.
+
+**Vérification de la version de Docker**
+
+```console
+$ docker --version
+Docker version 28.1.1, build 4eba377
+```
+
+**Test du fonctionnement de Docker**
+
+```console
+$ docker run hello-world
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+```
+
+---
+
+## 2. Journal des étapes
+
+| Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
+|---|---|---|---|---|
+| 18h | 1 | Premiers conteneurs | | |
+| | 2 | | | |
+| | 3 | | | |
+| | 4 | | | |
+| | 5 | | | |
+| | 6 | | | |
+
+### Questions posées par le TP
+
+**Partie 1 : que signifie l'option `--rm` ? Que fait l'option `-v` ? Pourquoi la version de PHP du conteneur peut-elle différer de celle de votre machine sans que cela pose problème ?**
+
+**Réponse :**  
+- `--rm` indique à Docker de supprimer automatiquement le conteneur lorsque celui-ci s’arrête
+- `-v` monte un dossier ou un fichier de la machine hôte dans le conteneur
+- PHP s’exécute dans un environnement isolé dans le conteneur, sa version peut donc différer de celle de la machine hôte
+
+## Commandes et interprétation
+
+### Test de Docker
+
+**Commande :**
+
+```console
+$ docker run --rm hello-world
+```
+
+**Résultat :**
+
+```text
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+```
+
+**Interprétation :**  
+Docker démarre un conteneur à partir de l’image `hello-world`, affiche un message de confirmation, puis supprime automatiquement le conteneur grâce à l’option `--rm`.
+
+### Vérification de la version de PHP
+
+**Commande :**
+
+```console
+$ docker run --rm php:8.3-cli php -v
+```
+
+**Résultat :**
+
+```text
+Unable to find image 'php:8.3-cli' locally
+8.3-cli: Pulling from library/php
+f6cd98373707: Pull complete
+...
+Digest: sha256:19b402dd653a148ab6f93d2d7e001d17dab084563d6236c357539e105947e6be
+Status: Downloaded newer image for php:8.3-cli
+PHP 8.3.38 (cli) (built: Dec 19 2026 02:27:54) (NTS)
+Copyright (c) The PHP Group
+```
+
+**Interprétation :**  
+Cette commande crée un conteneur basé sur l’image `php:8.3-cli`, affiche la version de PHP avec `php -v`, puis supprime le conteneur après son arrêt.
+
+### Affichage des modules PHP
+
+**Commande :**
+
+```console
+$ docker run --rm php:8.3-cli php -m
+```
+
+
+**Sortie :**
+```text
+[PHP Modules]
+Core
+ctype
+curl
+date
+dom
+...
+```
+
+**Interprétation :**  
+Cette commande lance un conteneur PHP éphémère et affiche la liste des modules PHP installés dans l’image.
+
+### Consultation des images et conteneurs
+
+```console
+$ docker images
+$ docker ps -a
+```
+
+- `docker images` liste les images Docker disponibles localement.
+- `docker ps -a` liste tous les conteneurs, y compris ceux qui sont arrêtés.
+
+
+**Partie 2 : pourquoi copier `composer.json` et `composer.lock` avant le reste du code ? Que se passe-t-il à la deuxième construction sans modification ? Pourquoi Apache sert-il `public/` et pas la racine du projet ?**
+
+> Réponse :
+
+**Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
+
+> Réponse :
+
+**Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
+
+> Réponse :
+
+**Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
+
+> Réponse :
+
+---
+
+## 3. Vérifications de l'application conteneurisée
+
+| Test | Résultat observé | Conforme à l'attendu ? |
+|---|---|---|
+| `docker compose up --build` : application accessible sur `http://localhost:8080` | | |
+| Logs du premier démarrage : création de la base | | |
+| Logs d'un second démarrage : pas de recréation | | |
+| Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? | | |
+| `docker compose down -v` puis `docker compose up` : état de la base | | |
+| Application lancée sans Docker (`php -S localhost:8000 -t public`) | | |
+| `php tests/modeles.php` sur la machine hôte | | |
+
+---
+
+## 4. Expériences A et B (parties 4 et 5)
+
+- **Expérience A : résultat avec volume, avec `down -v`, sans volume** :
+- **Expérience B : durée de la 2e construction sans modification** :
+- **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :
+- **Expérience B : taille de l'image et couche la plus lourde** :
+
+---
+
+## 5. Journal IA
+
+Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » et passez à la section suivante.
+
+### Échange n° 1
+
+- **Partie / niveau** : Partie 1 - niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : Essai de commandes Docker
+- **Prompt envoyé** : Que veulent dire -rm et -v ?
+- **Réponse retenue (résumé)** : -rm supprime le conteneur après son usage et -v crée un volume
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** : Test des commandes fournies dans le TP
+- **Apprentissage (une phrase, avec vos mots)** :
+
+### Échange n° 2
+
+- **Partie / niveau** : Partie 1 - niveau 1
+- **Essai seul avant le prompt (durée, résultat)** : Test de la commande
+- **Prompt envoyé** : Que veut dire -m dans docker run --rm php:8.3-cli php -m ?
+- **Réponse retenue (résumé)** : Elle est liée à la commande php, et affiche les modules dedans
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** :
+
+*(Dupliquez le bloc autant de fois que nécessaire.)*
+
+---
+
+## 6. Erreurs et corrections
+
+Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
+
+| Message d'erreur exact | Cause trouvée | Correction | Comment l'éviter |
+|---|---|---|---|
+| | | | |
+
+---
+
+## 7. Défi de niveau 3 (si réalisé)
+
+- **Défi choisi** (A, B, C ou D) :
+- **Démarche suivie** :
+- **Résultat** (captures dans `journal/seance-06/captures/`) :
+- **Limites constatées** :
+
+---
+
+## 8. Auto-évaluation finale (sans IA, de mémoire)
+
+**1. Différence entre une image et un conteneur**
+
+> 
+
+**2. Rôle d'un volume et exemple de donnée à y placer**
+
+> 
+
+**3. Pourquoi l'ordre des instructions d'un `Dockerfile` influence-t-il la durée de construction ?**
+
+> 
+
+**4. Pourquoi lire la configuration dans les variables d'environnement ?**
+
+> 
+
+**5. À quoi sert un fichier `.dockerignore` ?**
+
+> 
+
+**6. Un avantage et une limite de Docker pour un projet d'étudiant**
+
+> 
+
+---
+
+## 9. Bilan
+
+- **Une notion maintenant claire** :
+- **Une notion encore floue** :
+- **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
+- **Part du travail assistée par l'IA** (estimation en %) :
+- **Trois différences imaginées entre SQLite et un serveur de base de données (pour la séance 7)** :
+  1.
+  2.
+  3.
+- **Question à poser en début de séance 7** :
+
+### Niveau perçu après la séance
+
+| Compétence | 1 | 2 | 3 | 4 |
+|---|---|---|---|---|
+| Lancer et arrêter un conteneur | ☐ | ☐ | ☐ | ☐ |
+| Lire un `Dockerfile` | ☐ | ☐ | ☐ | ☐ |
+| Écrire un fichier Docker Compose | ☐ | ☐ | ☐ | ☐ |
+| Utiliser un volume pour conserver des données | ☐ | ☐ | ☐ | ☐ |
+| Configurer une application par variables d'environnement | ☐ | ☐ | ☐ | ☐ |
+
+---
+
+## 10. Liste de contrôle avant rendu
+
+- [ ] `docker compose up --build` démarre l'application sur `http://localhost:8080`
+- [ ] Données conservées après `docker compose down`, supprimées par `docker compose down -v`
+- [ ] Numéro ETU renseigné en tête de journal
+- [ ] Journal placé dans `journal/seance-06/` du dépôt public
+- [ ] Captures dans `journal/seance-06/captures/`
+- [ ] Sources placées dans `seance-06/`, commits poussés
+- [ ] Tag `seance-06` créé et poussé
