@@ -49,7 +49,7 @@ This message shows that your installation appears to be working correctly.
 | Heure | Partie | Actions réalisées | Difficulté rencontrée | Solution trouvée |
 |---|---|---|---|---|
 | 18h | 1 | Premiers conteneurs | | |
-| | 2 | | | |
+| 18h40 | 2 | Dockerfile | | |
 | | 3 | | | |
 | | 4 | | | |
 | | 5 | | | |
@@ -144,7 +144,55 @@ $ docker ps -a
 
 **Partie 2 : pourquoi copier `composer.json` et `composer.lock` avant le reste du code ? Que se passe-t-il à la deuxième construction sans modification ? Pourquoi Apache sert-il `public/` et pas la racine du projet ?**
 
-> Réponse :
+**Réponse :** 
+- On copie composer.json et composer.lock avant le reste du code pour que la commande composer install ne soit pas refaite si on change le code
+- Lors de la deuxième construction, sans modification, tout est pris dans le cache et Docker réutilise les layers existants
+- Apache sert `public/` pour ne pas exposer les fichiers sensibles 
+
+## Commandes et interprétation
+
+```apache
+<Directory /var/www/html/public>
+    AllowOverride None
+    Require all granted
+    FallbackResource /index.php
+</Directory>
+```
+
+- `<Directory /var/www/html/public>` indique que cette configuration s’applique au dossier `public/` de l’application.
+- `AllowOverride None` désactive l’utilisation des fichiers `.htaccess` dans ce dossier.
+- `Require all granted` autorise l’accès aux fichiers de ce dossier.
+- `FallbackResource /index.php` redirige les URL qui ne correspondent à aucun fichier vers `index.php`, afin de permettre le routage de l’application.
+
+
+### Script d’initialisation
+
+```sh
+#!/bin/sh
+set -e
+
+cd /var/www/html
+
+if [ ! -f "${DB_FILE:-data/pret.sqlite}" ]; then
+    echo "Première exécution : création de la base"
+    runuser -u www-data -- php init.php
+fi
+
+exec "$@"
+```
+
+**Interprétation :**
+
+- `#!/bin/sh` indique que le script est exécuté avec l’interpréteur `sh`.
+- `set -e` arrête immédiatement le script si une commande échoue.
+- `cd /var/www/html` place l’exécution dans le dossier de l’application.
+- `if [ ! -f "${DB_FILE:-data/pret.sqlite}" ]; then` vérifie si le fichier de base de données existe.
+  - `${DB_FILE:-data/pret.sqlite}` utilise la valeur de `DB_FILE` si elle est définie.
+  - Sinon, il utilise `data/pret.sqlite`.
+- `echo "Première exécution : création de la base"` affiche un message dans les logs du conteneur.
+- `runuser -u www-data -- php init.php` exécute `init.php` avec l’utilisateur `www-data
+- `fi` termine la condition.
+- `exec "$@"` lance la commande passée au conteneur
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
@@ -203,6 +251,16 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Essai seul avant le prompt (durée, résultat)** : Test de la commande
 - **Prompt envoyé** : Que veut dire -m dans docker run --rm php:8.3-cli php -m ?
 - **Réponse retenue (résumé)** : Elle est liée à la commande php, et affiche les modules dedans
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** :
+
+### Échange n° 2
+
+- **Partie / niveau** :
+- **Essai seul avant le prompt (durée, résultat)** : Rédaction dans le fichier Markdown
+- **Prompt envoyé** : Améliorer la structure de mon fichier .md
+- **Réponse retenue (résumé)** :
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** :
