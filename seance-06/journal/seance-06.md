@@ -53,7 +53,7 @@ This message shows that your installation appears to be working correctly.
 | 19h05 | 3 | Docker compose | | |
 | 19h30 | 4 | Persistance des données  | | |
 | 20h | 5 | Couches et cache | | |
-| | 6 | | | |
+| 21h | 6 | Défi | | |
 
 ### Questions posées par le TP
 
@@ -302,10 +302,10 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 ## 7. Défi de niveau 3 (si réalisé)
 
-- **Défi choisi** (A, B, C ou D) :
-- **Démarche suivie** :
+- **Défi choisi** (A, B, C ou D) : B - Contrôle de santé
+- **Démarche suivie** : ajout du healthcheck dans docker-compose.yml, redémarrage et vérification de l'état 
 - **Résultat** (captures dans `journal/seance-06/captures/`) :
-- **Limites constatées** :
+- **Limites constatées** : 
 
 ---
 
@@ -313,38 +313,38 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 **1. Différence entre une image et un conteneur**
 
-> 
+> Image : Modèle en lecture seule / Conteneur : Instance en cours d'une image
 
 **2. Rôle d'un volume et exemple de donnée à y placer**
 
-> 
+> Volume est un espace de stockage de Docker; ex : base et logs
 
 **3. Pourquoi l'ordre des instructions d'un `Dockerfile` influence-t-il la durée de construction ?**
 
-> 
+> Parce que si un layer est modifiée alors ceux qui se trouvent en haut sont rebuild aussi
 
 **4. Pourquoi lire la configuration dans les variables d'environnement ?**
 
-> 
+> Pour ne pas modifier le code à chaque fois qu'on change d'environnement
 
 **5. À quoi sert un fichier `.dockerignore` ?**
 
-> 
+> Pour lister les fichiers ou dossiers à exclure du contexte de build
 
 **6. Un avantage et une limite de Docker pour un projet d'étudiant**
 
-> 
+> Avantage : 'application tourne de façon identique sur n'importe quelle machine / Limite : Docker consomme des ressources
 
 ---
 
 ## 9. Bilan
 
-- **Une notion maintenant claire** :
+- **Une notion maintenant claire** : Notion de layer
 - **Une notion encore floue** :
 - **Une ligne de code que je ne saurais pas expliquer** (fichier, ligne) :
 - **Part du travail assistée par l'IA** (estimation en %) :
 - **Trois différences imaginées entre SQLite et un serveur de base de données (pour la séance 7)** :
-  1.
+  1. Plus transactionnel
   2.
   3.
 - **Question à poser en début de séance 7** :
@@ -353,11 +353,11 @@ Message d'erreur copié exactement, avec le fichier et la ligne indiqués.
 
 | Compétence | 1 | 2 | 3 | 4 |
 |---|---|---|---|---|
-| Lancer et arrêter un conteneur | ☐ | ☐ | ☐ | ☐ |
-| Lire un `Dockerfile` | ☐ | ☐ | ☐ | ☐ |
-| Écrire un fichier Docker Compose | ☐ | ☐ | ☐ | ☐ |
-| Utiliser un volume pour conserver des données | ☐ | ☐ | ☐ | ☐ |
-| Configurer une application par variables d'environnement | ☐ | ☐ | ☐ | ☐ |
+| Lancer et arrêter un conteneur | ☐ | ☐ | ☒ | ☐ |
+| Lire un `Dockerfile` | ☐ | ☐ | ☒ | ☐ |
+| Écrire un fichier Docker Compose | ☐ | ☐ | ☒ | ☐ |
+| Utiliser un volume pour conserver des données | ☐ | ☐ | ☒ | ☐ |
+| Configurer une application par variables d'environnement | ☐ | ☐ | ☒ | ☐ |
 
 ---
 
