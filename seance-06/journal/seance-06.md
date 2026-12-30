@@ -196,7 +196,9 @@ exec "$@"
 
 **Partie 3 : pourquoi la configuration vient-elle de l'environnement plutôt que du code ? Quelle différence entre `docker compose down` et `docker compose down -v` ?**
 
-> Réponse :
+**Réponse :**  
+- La configuration vient de l'environnement pour ne pas changer le code à chaque fois qu'on change d'environnement
+- `docker compose down` arrête et supprime les conteneurs, mais garde les volumes / `docker compose down -v` fait la même chose et supprime aussi les volumes 
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
