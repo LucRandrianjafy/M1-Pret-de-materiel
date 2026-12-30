@@ -1,0 +1,17 @@
+{
+    "name": "etu002587/pret-materiel",
+    "authors": [
+        {
+            "name": "ETU002587",
+            "email": "lucrandrianjafyy@gmail.com"
+        }
+    ],
+    "require": {
+        "flightphp/core": "^3.19"
+    },
+    "autoload": {
+        "psr-4": {
+            "App\\": "app/"
+        }
+    }
+}
