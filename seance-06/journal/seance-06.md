@@ -52,7 +52,7 @@ This message shows that your installation appears to be working correctly.
 | 18h40 | 2 | Dockerfile | | |
 | 19h05 | 3 | Docker compose | | |
 | 19h30 | 4 | Persistance des données  | | |
-| | 5 | | | |
+| 20h | 5 | Couches et cache | | |
 | | 6 | | | |
 
 ### Questions posées par le TP
@@ -208,7 +208,7 @@ exec "$@"
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
-> Réponse :
+**Réponse :**  À chaque modification de code, `composer install` serait relancé à chaque fois
 
 ---
 
@@ -216,22 +216,28 @@ exec "$@"
 
 | Test | Résultat observé | Conforme à l'attendu ? |
 |---|---|---|
-| `docker compose up --build` : application accessible sur `http://localhost:8080` | | |
-| Logs du premier démarrage : création de la base | | |
-| Logs d'un second démarrage : pas de recréation | | |
-| Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? | | |
-| `docker compose down -v` puis `docker compose up` : état de la base | | |
-| Application lancée sans Docker (`php -S localhost:8000 -t public`) | | |
-| `php tests/modeles.php` sur la machine hôte | | |
+| `docker compose up --build` : application accessible sur `http://localhost:8080` | Page d'accueil affichée | Oui |
+| Logs du premier démarrage : création de la base | « Première exécution : création de la base » | Oui |
+| Logs d'un second démarrage : pas de recréation | Message absent | Oui |
+| Prêt créé, puis `docker compose down` et `docker compose up` : prêt présent ? | Prêt toujours présent | Oui |
+| `docker compose down -v` puis `docker compose up` : état de la base | Base recréée vide (prêt perdu) | Oui |
+| Application lancée sans Docker (`php -S localhost:8000 -t public`) | Page affichée, base par défaut utilisée | Oui |
+| `php tests/modeles.php` sur la machine hôte | Aucune erreur | Oui |
 
 ---
 
 ## 4. Expériences A et B (parties 4 et 5)
 
 - **Expérience A : résultat avec volume, avec `down -v`, sans volume** : avec volume, le prêt survit à `down` + `up` ; avec `down -v`, le volume est supprimé donc le prêt disparaît ;
-- **Expérience B : durée de la 2e construction sans modification** :
+- **Expérience B : durée de la 2e construction sans modification** : 
+1ere construction : 4.5s / 2e construction : 1.2s
 - **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :
+  - Modification d'une vue (`app/Views/`) : `COPY . .`, `RUN composer dump-autoload ...`, `COPY docker/entrypoint.sh ...`, `RUN chmod +x ...`
+  - Modification de `composer.json` : `COPY composer.json composer.lock ./`, `RUN composer install ...`, `COPY . .`, `RUN composer dump-autoload ...`, `COPY docker/entrypoint.sh ...`, `RUN chmod +x ...`
+
 - **Expérience B : taille de l'image et couche la plus lourde** :
+  - Taille de l'image : 775 MB
+  - Couche la plus lourde : `php:8.3-apache` (365 MB)
 
 ---
 
@@ -259,7 +265,7 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** :
 
-### Échange n° 2
+### Échange n° 3
 
 - **Partie / niveau** :
 - **Essai seul avant le prompt (durée, résultat)** : Rédaction dans le fichier Markdown
@@ -268,6 +274,17 @@ Un bloc par échange. Si aucune IA n'est utilisée, écrivez « aucun usage » e
 - **Réponse rejetée ou modifiée, avec la raison** :
 - **Vérification effectuée (documentation, test, relecture du code)** :
 - **Apprentissage (une phrase, avec vos mots)** :
+
+### Échange n° 4
+
+- **Partie / niveau** : Partie 5 - Niveau 2
+- **Essai seul avant le prompt (durée, résultat)** : 
+- **Prompt envoyé** : Comment savoir dans les logs quels layers sont reconstruits ou pas ?
+- **Réponse retenue (résumé)** : Les layers sans la mention `CACHED` sont reconstruits ; ceux avec `CACHED` sont réutilisés depuis le cache.
+- **Réponse rejetée ou modifiée, avec la raison** :
+- **Vérification effectuée (documentation, test, relecture du code)** :
+- **Apprentissage (une phrase, avec vos mots)** :
+
 
 *(Dupliquez le bloc autant de fois que nécessaire.)*
 
