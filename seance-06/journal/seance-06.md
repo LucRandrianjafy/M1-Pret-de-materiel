@@ -50,8 +50,8 @@ This message shows that your installation appears to be working correctly.
 |---|---|---|---|---|
 | 18h | 1 | Premiers conteneurs | | |
 | 18h40 | 2 | Dockerfile | | |
-| | 3 | | | |
-| | 4 | | | |
+| 19h05 | 3 | Docker compose | | |
+| 19h30 | 4 | Persistance des données  | | |
 | | 5 | | | |
 | | 6 | | | |
 
@@ -202,7 +202,9 @@ exec "$@"
 
 **Partie 4 : où Docker stocke-t-il le volume sur votre machine (`docker volume inspect`) ? Quelles données de votre application méritent-elles un volume ?**
 
-> Réponse :
+**Réponse :**  
+- Docker stocke mon volume dans `"Mountpoint": "/var/lib/docker/volumes/seance-06_donnees/_data"`
+- La base et les logs 
 
 **Partie 5 : que se passerait-il à chaque modification de code si `COPY composer...` et `RUN composer install` venaient après `COPY . .` ?**
 
@@ -226,7 +228,7 @@ exec "$@"
 
 ## 4. Expériences A et B (parties 4 et 5)
 
-- **Expérience A : résultat avec volume, avec `down -v`, sans volume** :
+- **Expérience A : résultat avec volume, avec `down -v`, sans volume** : avec volume, le prêt survit à `down` + `up` ; avec `down -v`, le volume est supprimé donc le prêt disparaît ;
 - **Expérience B : durée de la 2e construction sans modification** :
 - **Expérience B : couches recalculées après modification d'une vue, puis de `composer.json`** :
 - **Expérience B : taille de l'image et couche la plus lourde** :
